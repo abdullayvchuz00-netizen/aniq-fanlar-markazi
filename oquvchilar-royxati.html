@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O'quvchilar ro'yxati — Aniq Fanlar Markazi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F4EF;
+    --ink:#1C2430;
+    --muted:rgba(28,36,48,0.58);
+    --chalk:#1F4B3F;
+    --chalk-2:#2C6650;
+    --mint:#9FD9BE;
+    --red:#C1443B;
+    --amber:#B8862E;
+    --blue:#3E6D9C;
+    --line:rgba(28,36,48,0.1);
+    --green-bg:rgba(31,75,63,0.08);
+    --red-bg:rgba(193,68,59,0.08);
+    --amber-bg:rgba(184,134,46,0.1);
+    --blue-bg:rgba(62,109,156,0.08);
+    --card:#FFFFFF;
+    --shadow:0 1px 2px rgba(28,36,48,0.04), 0 4px 14px rgba(28,36,48,0.05);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.5;}
+  h1,h2,h3{font-family:'Source Serif 4',serif; margin:0; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace; letter-spacing:0.02em;}
+
+  nav{
+    background:var(--chalk);
+    background-image: radial-gradient(circle at 15% 0%, rgba(159,217,190,0.18), transparent 55%);
+    color:#F3F2EC; padding:18px 18px 20px; position:sticky; top:0; z-index:10;
+  }
+  .nav-top{display:flex; align-items:center; justify-content:space-between;}
+  .brand{font-family:'Source Serif 4',serif; font-weight:600; font-size:16px;}
+  .brand .dot{color:var(--mint);}
+  .crumb{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:rgba(243,242,236,0.5);}
+
+  .wrap{max-width:720px; margin:0 auto; padding:18px 14px 60px;}
+
+  /* STATS — pulled up into nav banner */
+  .stats-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;}
+  .stat-card{
+    background:rgba(255,255,255,0.07); border:1px solid rgba(243,242,236,0.14); border-radius:10px; padding:13px 14px;
+  }
+  .stat-card .label{font-family:'JetBrains Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.06em; color:rgba(243,242,236,0.55); display:block; margin-bottom:5px;}
+  .stat-card .val{font-family:'Source Serif 4',serif; font-size:21px; font-weight:600; color:#F3F2EC;}
+  .stat-card .val.accent{color:var(--mint);}
+
+  /* SMS toast */
+  #toast{
+    position:fixed; top:14px; left:50%; transform:translateX(-50%) translateY(-60px); z-index:50;
+    background:var(--chalk); color:#fff; padding:11px 18px; border-radius:30px; font-size:13px; font-weight:500;
+    box-shadow:0 8px 24px rgba(31,75,63,0.35); display:flex; align-items:center; gap:8px; transition:transform .35s ease; white-space:nowrap;
+  }
+  #toast.show{transform:translateX(-50%) translateY(0);}
+  #toast .icon{width:18px; height:18px; border-radius:50%; background:var(--mint); color:var(--chalk); display:flex; align-items:center; justify-content:center; font-size:11px; flex-shrink:0;}
+
+  /* ADD FORM */
+  .add-box{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin:18px 0; box-shadow:var(--shadow);}
+  .add-box h3{font-size:15px; margin-bottom:3px;}
+  .add-box .sub{font-size:12px; color:var(--muted); margin-bottom:14px;}
+  .add-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;}
+  .add-grid input, .add-grid select{
+    padding:11px 12px; border-radius:8px; border:1px solid var(--line); font-size:13.5px; font-family:'Inter',sans-serif; width:100%; background:#FCFCFA;
+  }
+  .add-grid input:focus, .add-grid select:focus{outline:2px solid var(--blue); outline-offset:1px;}
+  .btn{
+    background:var(--red); color:#fff; border:none; padding:11px 16px; border-radius:8px; font-family:'Inter',sans-serif;
+    font-weight:600; font-size:13px; cursor:pointer;
+  }
+  .btn.secondary{background:var(--chalk);}
+  .btn.small{padding:8px 11px; font-size:11.5px; border-radius:7px;}
+  .btn.outline{background:transparent; border:1px solid var(--line); color:var(--ink);}
+  .btn.full-pay{background:var(--green-bg); color:var(--chalk); border:1px solid rgba(31,75,63,0.25);}
+  .add-err{color:var(--red); font-size:12px; margin-bottom:8px; min-height:14px;}
+
+  /* FILTERS */
+  .filter-row{display:flex; gap:8px; margin-bottom:14px; overflow-x:auto; padding-bottom:2px;}
+  .filter-btn{
+    font-family:'JetBrains Mono',monospace; font-size:11px; padding:7px 13px; border-radius:20px; border:1px solid var(--line);
+    background:#fff; color:var(--muted); white-space:nowrap; cursor:pointer;
+  }
+  .filter-btn.active{background:var(--chalk); color:#fff; border-color:var(--chalk);}
+  .search-input{
+    width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--line); font-size:14px; margin-bottom:14px;
+    font-family:'Inter',sans-serif; background:#fff;
+  }
+
+  /* STUDENT CARDS */
+  .student-card{
+    background:var(--card); border-radius:14px; padding:16px; margin-bottom:12px; box-shadow:var(--shadow);
+    border-left:4px solid var(--line); position:relative;
+  }
+  .student-card.paid{border-left-color:var(--chalk);}
+  .student-card.partial{border-left-color:var(--amber);}
+  .student-card.unpaid{border-left-color:var(--red);}
+
+  .s-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:12px;}
+  .s-left{display:flex; gap:11px; align-items:center;}
+  .avatar{
+    width:42px; height:42px; border-radius:50%; color:#fff; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-family:'Source Serif 4',serif; font-weight:600; font-size:15px;
+  }
+  .s-name{font-size:15px; font-weight:600;}
+  .s-meta{font-size:11.5px; color:var(--muted); margin-top:2px; display:flex; align-items:center; gap:4px;}
+  .status-badge{
+    font-family:'JetBrains Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.03em; padding:4px 9px; border-radius:20px; flex-shrink:0;
+  }
+  .status-badge.paid{background:var(--green-bg); color:var(--chalk);}
+  .status-badge.partial{background:var(--amber-bg); color:var(--amber);}
+  .status-badge.unpaid{background:var(--red-bg); color:var(--red);}
+
+  .progress-track{height:6px; background:var(--line); border-radius:4px; overflow:hidden; margin-bottom:8px;}
+  .progress-fill{height:100%; border-radius:4px;}
+  .progress-fill.paid{background:var(--chalk);}
+  .progress-fill.partial{background:var(--amber);}
+  .progress-fill.unpaid{background:var(--red);}
+
+  .s-money-row{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:12px;}
+  .s-money-row .debt{color:var(--red); font-weight:600;}
+  .s-money-row b{font-family:'JetBrains Mono',monospace; color:var(--ink);}
+
+  .s-actions{display:flex; gap:7px; flex-wrap:wrap;}
+  .attend-toggle{
+    font-family:'JetBrains Mono',monospace; font-size:11px; padding:8px 10px; border-radius:8px; border:1px solid var(--line);
+    cursor:pointer; flex:1 1 100%; text-align:center; background:#fff; color:var(--muted); min-width:120px;
+  }
+  .attend-toggle.present{background:var(--green-bg); color:var(--chalk); border-color:rgba(31,75,63,0.25);}
+  .attend-toggle.absent{background:var(--red-bg); color:var(--red); border-color:rgba(193,68,59,0.25);}
+  .s-actions .btn.small, .s-actions .btn.full-pay{flex:1;}
+
+  .empty-note{text-align:center; color:var(--muted); font-size:13px; padding:30px 10px;}
+
+  /* SMS LOG */
+  .sms-section{margin-top:26px;}
+  .sms-section summary{
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); cursor:pointer; padding:10px 0; list-style:none;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .sms-section summary::-webkit-details-marker{display:none;}
+  .sms-section summary::after{content:'▾';}
+  .sms-item{
+    background:var(--blue-bg); border:1px solid rgba(62,109,156,0.2); border-radius:8px; padding:10px 12px; margin-bottom:8px; font-size:12.5px;
+  }
+  .sms-item .sms-to{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--blue); display:block; margin-bottom:4px;}
+  .sms-empty{font-size:12px; color:var(--muted); padding:10px 0;}
+  .note-line{font-size:11px; color:var(--muted); text-align:center; margin-top:20px; line-height:1.6;}
+</style>
+</head>
+<body>
+
+<div id="toast"><span class="icon">✓</span><span id="toastText">SMS yuborildi</span></div>
+
+<nav>
+  <div class="nav-top">
+    <div class="brand">Aniq Fanlar<span class="dot">.</span></div>
+    <span class="crumb">O'QUVCHILAR</span>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><span class="label mono">Jami o'quvchi</span><span class="val" id="statTotal">0</span></div>
+    <div class="stat-card"><span class="label mono">Bugun kelgan</span><span class="val accent" id="statPresent">0</span></div>
+    <div class="stat-card"><span class="label mono">Jami qarzdorlik</span><span class="val" id="statDebt">0</span></div>
+    <div class="stat-card"><span class="label mono">To'liq to'lagan</span><span class="val accent" id="statPaidCount">0</span></div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="add-box">
+    <h3>Yangi o'quvchi qo'shish</h3>
+    <div class="sub">Ma'lumotlar kiritilgach ro'yxatga qo'shiladi</div>
+    <div class="add-grid">
+      <input type="text" id="newName" placeholder="Ism Familiya">
+      <input type="text" id="newPhone" placeholder="+998 90 123 45 67">
+      <select id="newGrade">
+        <option value="">Sinf</option>
+        <option>5-8 sinf</option>
+        <option>9-11 sinf</option>
+        <option>Abituriyent</option>
+      </select>
+      <input type="number" id="newFee" placeholder="Oylik to'lov (so'm)">
+    </div>
+    <div class="add-err" id="addErr"></div>
+    <button class="btn secondary" id="addBtn">+ Qo'shish</button>
+  </div>
+
+  <input type="text" class="search-input" id="searchInput" placeholder="Ism yoki telefon bo'yicha qidirish...">
+
+  <div class="filter-row">
+    <button class="filter-btn active mono" data-filter="all">Hammasi</button>
+    <button class="filter-btn mono" data-filter="unpaid">To'lanmagan</button>
+    <button class="filter-btn mono" data-filter="partial">Qisman</button>
+    <button class="filter-btn mono" data-filter="paid">To'langan</button>
+    <button class="filter-btn mono" data-filter="absent">Bugun kelmagan</button>
+  </div>
+
+  <div id="studentList"></div>
+
+  <details class="sms-section">
+    <summary>SMS jurnali (simulyatsiya) <span id="smsCount" class="mono">0</span></summary>
+    <div id="smsLog"></div>
+  </details>
+
+  <div class="note-line">Ma'lumotlar faqat shu seansda saqlanadi. SMS yuborish — vizual simulyatsiya; haqiqiy SMS jo'natish uchun Eskiz.uz kabi SMS-shlyuz va backend integratsiyasi kerak bo'ladi.</div>
+</div>
+
+<script>
+let students = [
+  {id:1, name:"Aziz Karimov", phone:"+998 90 123 45 67", grade:"9-11 sinf", fee:450000, paid:450000, present:true},
+  {id:2, name:"Malika Yusupova", phone:"+998 91 234 56 78", grade:"5-8 sinf", fee:350000, paid:200000, present:true},
+  {id:3, name:"Sardor Toshev", phone:"+998 93 345 67 89", grade:"Abituriyent", fee:550000, paid:0, present:false},
+  {id:4, name:"Dilnoza Rashidova", grade:"9-11 sinf", phone:"+998 94 456 78 90", fee:450000, paid:450000, present:false},
+  {id:5, name:"Bobur Alimov", phone:"+998 97 567 89 01", grade:"5-8 sinf", fee:350000, paid:150000, present:true},
+  {id:6, name:"Nigora Sattorova", phone:"+998 99 678 90 12", grade:"Abituriyent", fee:550000, paid:0, present:false}
+];
+let smsLog = [];
+let nextId = 7;
+let activeFilter = 'all';
+const avatarColors = ['#1F4B3F','#3E6D9C','#B8862E','#C1443B','#5B4C9E','#2C6650'];
+
+function fmt(n){ return n.toLocaleString('uz-UZ') + " so'm"; }
+function colorFor(name){ let h=0; for(const c of name) h+=c.charCodeAt(0); return avatarColors[h % avatarColors.length]; }
+function initials(name){ return name.split(' ').map(p=>p[0]).slice(0,2).join('').toUpperCase(); }
+
+function statusOf(s){
+  if(s.paid >= s.fee) return 'paid';
+  if(s.paid > 0) return 'partial';
+  return 'unpaid';
+}
+function statusLabel(st){ return {paid:"To'langan", partial:"Qisman to'langan", unpaid:"To'lanmagan"}[st]; }
+
+function showToast(text){
+  const t = document.getElementById('toast');
+  document.getElementById('toastText').textContent = text;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=> t.classList.remove('show'), 2600);
+}
+
+function logSms(student, message){
+  smsLog.unshift({phone:student.phone, name:student.name, message});
+  renderSmsLog();
+}
+
+function renderSmsLog(){
+  const wrap = document.getElementById('smsLog');
+  document.getElementById('smsCount').textContent = smsLog.length;
+  if(smsLog.length === 0){ wrap.innerHTML = '<div class="sms-empty">Hozircha SMS yuborilmagan.</div>'; return; }
+  wrap.innerHTML = smsLog.map(s=>`
+    <div class="sms-item">
+      <span class="sms-to mono">→ ${s.phone} (${s.name})</span>
+      ${s.message}
+    </div>
+  `).join('');
+}
+
+function render(){
+  const search = document.getElementById('searchInput').value.trim().toLowerCase();
+  const list = document.getElementById('studentList');
+  list.innerHTML = '';
+
+  let filtered = students.filter(s=>{
+    const matchesSearch = !search || s.name.toLowerCase().includes(search) || s.phone.includes(search);
+    if(!matchesSearch) return false;
+    if(activeFilter === 'all') return true;
+    if(activeFilter === 'absent') return !s.present;
+    return statusOf(s) === activeFilter;
+  });
+
+  if(filtered.length === 0){
+    list.innerHTML = '<div class="empty-note">Hech narsa topilmadi.</div>';
+  }
+
+  filtered.forEach(s=>{
+    const st = statusOf(s);
+    const debt = Math.max(s.fee - s.paid, 0);
+    const pct = Math.min(100, Math.round((s.paid / s.fee) * 100));
+    const card = document.createElement('div');
+    card.className = `student-card ${st}`;
+    card.innerHTML = `
+      <div class="s-top">
+        <div class="s-left">
+          <div class="avatar" style="background:${colorFor(s.name)};">${initials(s.name)}</div>
+          <div>
+            <div class="s-name">${s.name}</div>
+            <div class="s-meta">${s.grade || '—'} · ${s.phone}</div>
+          </div>
+        </div>
+        <span class="status-badge ${st} mono">${statusLabel(st)}</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill ${st}" style="width:${pct}%;"></div></div>
+      <div class="s-money-row">
+        <span>Oylik: <b>${fmt(s.fee)}</b></span>
+        <span>To'langan: <b>${fmt(s.paid)}</b></span>
+        <span class="debt">Qarz: ${fmt(debt)}</span>
+      </div>
+      <div class="s-actions">
+        <button class="attend-toggle mono ${s.present ? 'present':'absent'}" data-id="${s.id}" data-action="toggle">${s.present ? '✓ Bugun keldi' : '✗ Bugun kelmadi'}</button>
+        <button class="btn small outline" data-id="${s.id}" data-action="pay">+ Qo'shimcha to'lov</button>
+        ${debt > 0 ? `<button class="btn small full-pay" data-id="${s.id}" data-action="fullpay">Qarzni to'liq yopish</button>` : ''}
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  document.getElementById('statTotal').textContent = students.length;
+  document.getElementById('statPresent').textContent = students.filter(s=>s.present).length;
+  document.getElementById('statDebt').textContent = fmt(students.reduce((sum,s)=>sum + Math.max(s.fee - s.paid,0),0));
+  document.getElementById('statPaidCount').textContent = students.filter(s=>statusOf(s)==='paid').length;
+}
+
+function applyPayment(student, amount){
+  const wasInDebt = (student.fee - student.paid) > 0;
+  student.paid += amount;
+  const remaining = Math.max(student.fee - student.paid, 0);
+
+  if(remaining === 0 && wasInDebt){
+    logSms(student, `Hurmatli ota-ona, ${student.name} uchun ${fmt(amount)} to'lov qabul qilindi. Qarzingiz to'liq yopildi. Rahmat!`);
+    showToast(`🎉 Qarz yopildi — SMS yuborildi`);
+  } else {
+    logSms(student, `Hurmatli ota-ona, ${student.name} uchun ${fmt(amount)} to'lov qabul qilindi. Qolgan qarz: ${fmt(remaining)}.`);
+    showToast(`✓ SMS yuborildi: ${student.phone}`);
+  }
+  render();
+}
+
+document.getElementById('studentList').addEventListener('click', (e)=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  const id = parseInt(btn.dataset.id);
+  const student = students.find(s=>s.id===id);
+  if(!student) return;
+
+  if(btn.dataset.action === 'toggle'){
+    student.present = !student.present;
+    render();
+  }
+  if(btn.dataset.action === 'pay'){
+    const amountStr = prompt(`${student.name} uchun to'lov summasini kiriting (so'm):`);
+    if(amountStr === null) return;
+    const amount = parseInt(amountStr.replace(/\D/g,''));
+    if(!amount || amount <= 0) { alert("Noto'g'ri summa kiritildi."); return; }
+    applyPayment(student, amount);
+  }
+  if(btn.dataset.action === 'fullpay'){
+    const debt = Math.max(student.fee - student.paid, 0);
+    if(debt <= 0) return;
+    applyPayment(student, debt);
+  }
+});
+
+document.getElementById('searchInput').addEventListener('input', render);
+
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+document.getElementById('addBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('newName').value.trim();
+  const phone = document.getElementById('newPhone').value.trim();
+  const grade = document.getElementById('newGrade').value;
+  const fee = parseInt(document.getElementById('newFee').value);
+  const err = document.getElementById('addErr');
+
+  if(!name){ err.textContent = "Ismni kiriting."; return; }
+  if(!/^[+0-9\s\-]{7,}$/.test(phone)){ err.textContent = "Telefon raqamni to'g'ri kiriting."; return; }
+  if(!grade){ err.textContent = "Sinfni tanlang."; return; }
+  if(!fee || fee <= 0){ err.textContent = "Oylik to'lov summasini kiriting."; return; }
+  err.textContent = '';
+
+  students.push({id:nextId++, name, phone, grade, fee, paid:0, present:false});
+  document.getElementById('newName').value = '';
+  document.getElementById('newPhone').value = '';
+  document.getElementById('newGrade').value = '';
+  document.getElementById('newFee').value = '';
+  render();
+});
+
+render();
+renderSmsLog();
+</script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aniq Fanlar Markazi — Matematika, Fizika, Kimyo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --grid:rgba(62,109,156,0.10);
+    --ink:#1C2430;
+    --muted:rgba(28,36,48,0.62);
+    --chalk:#1F4B3F;
+    --chalk-2:#2C6650;
+    --red:#C1443B;
+    --blue:#3E6D9C;
+    --paper-soft:#F7F6F1;
+    --line:rgba(28,36,48,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Inter',sans-serif; line-height:1.55;
+  }
+  h1,h2,h3{font-family:'Source Serif 4',serif; margin:0; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace; letter-spacing:0.02em;}
+  section{padding:52px 20px;}
+  .wrap{max-width:520px; margin:0 auto;}
+  .eyebrow{font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--chalk-2); margin-bottom:10px;}
+  h2.section-title{font-size:23px; margin-bottom:8px;}
+  .section-sub{font-size:13.5px; color:var(--muted); margin-bottom:26px; max-width:48ch;}
+
+  .btn{
+    display:inline-block; background:var(--red); color:#fff; text-decoration:none; border:none; cursor:pointer;
+    padding:14px 22px; border-radius:6px; font-weight:600; font-size:14px; text-align:center; font-family:'Inter',sans-serif;
+  }
+  .btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line);}
+  .btn.block{display:block; width:100%;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:10; background:rgba(255,255,255,0.92); backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-bottom:1px solid var(--line);
+  }
+  .brand{font-family:'Source Serif 4',serif; font-weight:600; font-size:17px;}
+  .brand .dot{color:var(--red);}
+  nav .btn{padding:9px 14px; font-size:12px;}
+
+  /* HERO — graph paper */
+  .hero{
+    background-color:var(--chalk);
+    background-image:
+      linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 26px 26px;
+    color:#F3F2EC;
+    padding-top:44px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{position:relative; z-index:2;}
+  .hero .eyebrow{color:#9FD9BE;}
+  .hero h1{font-size:clamp(26px,7.5vw,36px); font-weight:600; line-height:1.18; margin-bottom:14px;}
+  .hero p{color:rgba(243,242,236,0.72); font-size:14.5px; max-width:40ch; margin-bottom:26px;}
+  .hero-ctas{display:flex; flex-direction:column; gap:10px; margin-bottom:30px;}
+  .hero-ctas .btn.ghost{color:#F3F2EC; border-color:rgba(243,242,236,0.3);}
+
+  .graph-svg{width:100%; height:auto; display:block; margin-top:8px;}
+  .formula-chip{
+    position:absolute; font-family:'JetBrains Mono',monospace; font-size:12px; color:rgba(243,242,236,0.35);
+    border:1px solid rgba(243,242,236,0.18); padding:3px 8px; border-radius:4px;
+  }
+
+  /* SUBJECTS */
+  .subject-grid{display:flex; flex-direction:column; gap:12px;}
+  .subject-card{
+    background:var(--paper-soft); border:1px solid var(--line); border-radius:8px; padding:16px;
+    display:flex; align-items:flex-start; gap:14px;
+  }
+  .subject-icon{
+    width:38px; height:38px; border-radius:8px; background:var(--chalk); color:#fff; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-weight:600; font-size:14px;
+  }
+  .subject-card h3{font-size:16px; margin-bottom:4px;}
+  .subject-card p{font-size:13px; color:var(--muted); margin:0;}
+
+  /* STATS */
+  .stats-bar{display:flex; justify-content:space-between; text-align:center; gap:8px; padding:24px; background:var(--paper-soft); border-radius:10px;}
+  .stat b{display:block; font-family:'Source Serif 4',serif; font-size:26px; color:var(--chalk);}
+  .stat span{font-size:11px; color:var(--muted);}
+
+  /* TEACHERS */
+  .teacher-card{
+    background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:14px;
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  .avatar{
+    width:52px; height:52px; border-radius:50%; background:var(--blue); color:#fff; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-family:'Source Serif 4',serif; font-weight:600; font-size:18px;
+  }
+  .teacher-card h3{font-size:16px; margin-bottom:2px;}
+  .teacher-subject{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--red); margin-bottom:6px; display:block;}
+  .teacher-card p{font-size:13px; color:var(--muted); margin:0;}
+
+  /* FORM */
+  #ariza{background:var(--paper-soft);}
+  .form-box{background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px;}
+  .field{margin-bottom:16px;}
+  .field label{font-size:12.5px; color:var(--muted); display:block; margin-bottom:6px;}
+  .field input, .field select{
+    width:100%; padding:12px 13px; border-radius:6px; border:1px solid var(--line);
+    font-size:14.5px; font-family:'Inter',sans-serif; background:#fff; color:var(--ink);
+  }
+  .field input:focus, .field select:focus{outline:2px solid var(--blue); outline-offset:1px;}
+  .field-row{display:flex; gap:10px;}
+  .field-row .field{flex:1;}
+  .error-msg{color:var(--red); font-size:12px; margin:-10px 0 12px; min-height:14px;}
+  .success-box{
+    display:none; text-align:center; padding:24px 16px; background:rgba(31,75,63,0.06); border:1px solid rgba(31,75,63,0.25);
+    border-radius:8px;
+  }
+  .success-box .check{
+    width:44px; height:44px; border-radius:50%; background:var(--chalk); color:#fff; display:flex; align-items:center; justify-content:center;
+    margin:0 auto 12px; font-size:20px;
+  }
+  .success-box h3{font-size:17px; margin-bottom:6px;}
+  .success-box p{font-size:13px; color:var(--muted); margin:0;}
+
+  /* CONTACT */
+  .contact-row{display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); font-size:13.5px;}
+  .contact-row:last-child{border-bottom:none;}
+  .contact-row .k{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); width:90px; flex-shrink:0; text-transform:uppercase;}
+
+  footer{padding:28px 20px 40px; border-top:1px solid var(--line); text-align:center;}
+  .foot-bottom{font-size:11px; color:rgba(28,36,48,0.4); margin-top:10px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Aniq Fanlar<span class="dot">.</span></div>
+  <a href="#ariza" class="btn">Ariza qoldirish</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">FAN REPETITORLIK MARKAZI</div>
+    <h1>Matematika va fizikadan mustahkam bilim — natija bilan isbotlanadi</h1>
+    <p>Kichik guruhlarda, aniq dastur asosida, har bir o'quvchining o'sishini kuzatib boradigan repetitorlar bilan.</p>
+    <div class="hero-ctas">
+      <a href="#ariza" class="btn block">Bepul sinov darsiga yozilish →</a>
+      <a href="#oqituvchilar" class="btn ghost block">O'qituvchilar bilan tanishish</a>
+    </div>
+    <svg class="graph-svg" viewBox="0 0 400 120" fill="none">
+      <line x1="20" y1="100" x2="380" y2="100" stroke="rgba(243,242,236,0.25)" stroke-width="1"/>
+      <line x1="20" y1="10" x2="20" y2="100" stroke="rgba(243,242,236,0.25)" stroke-width="1"/>
+      <path d="M20 95 C 90 90, 140 70, 190 55 C 250 36, 300 20, 375 12" stroke="#9FD9BE" stroke-width="2.5" fill="none"/>
+      <circle cx="375" cy="12" r="4" fill="#9FD9BE"/>
+      <text x="24" y="14" fill="rgba(243,242,236,0.4)" font-size="9" font-family="JetBrains Mono">bilim</text>
+      <text x="340" y="112" fill="rgba(243,242,236,0.4)" font-size="9" font-family="JetBrains Mono">vaqt</text>
+    </svg>
+  </div>
+</section>
+
+<section id="fanlar">
+  <div class="wrap">
+    <div class="eyebrow">Yo'nalishlar</div>
+    <h2 class="section-title">Qaysi fanlardan dars beramiz</h2>
+    <p class="section-sub">Har bir fan bo'yicha DTM va maktab dasturiga mos alohida o'quv reja.</p>
+    <div class="subject-grid">
+      <div class="subject-card"><div class="subject-icon mono">∑</div><div><h3>Matematika</h3><p>Algebra, geometriya, DTM masalalari — 5-sinfdan abituriyentgacha.</p></div></div>
+      <div class="subject-card"><div class="subject-icon mono">F</div><div><h3>Fizika</h3><p>Mexanika, elektr, termodinamika — nazariya va masala yechish birgalikda.</p></div></div>
+      <div class="subject-card"><div class="subject-icon mono">Kb</div><div><h3>Kimyo</h3><p>Organik va anorganik kimyo, reaksiya tenglamalari, laboratoriya misollari.</p></div></div>
+      <div class="subject-card"><div class="subject-icon mono">Bio</div><div><h3>Biologiya</h3><p>Tibbiyot institutiga tayyorgarlik uchun chuqurlashtirilgan dastur.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="natijalar">
+  <div class="wrap">
+    <div class="stats-bar">
+      <div class="stat"><b>500+</b><span>Bitiruvchi o'quvchi</span></div>
+      <div class="stat"><b>87%</b><span>OTM'ga o'tish darajasi</span></div>
+      <div class="stat"><b>12</b><span>Tajribali o'qituvchi</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="oqituvchilar">
+  <div class="wrap">
+    <div class="eyebrow">Jamoamiz</div>
+    <h2 class="section-title">O'qituvchilar</h2>
+    <p class="section-sub">Har biri o'z fanidan chuqur bilimga va o'quvchilarni OTM'ga kirishga tayyorlash tajribasiga ega.</p>
+
+    <div class="teacher-card">
+      <div class="avatar">DA</div>
+      <div>
+        <h3>Dilshod Aminov</h3>
+        <span class="teacher-subject mono">MATEMATIKA</span>
+        <p>9 yillik tajriba. O'quvchilarining 90%dan ortig'i DTM'da yuqori ball to'plagan.</p>
+      </div>
+    </div>
+    <div class="teacher-card">
+      <div class="avatar">SN</div>
+      <div>
+        <h3>Sarvinoz Nazarova</h3>
+        <span class="teacher-subject mono">FIZIKA</span>
+        <p>7 yillik tajriba. Texnika universitetlariga kiruvchi o'quvchilar bilan ishlash bo'yicha mutaxassis.</p>
+      </div>
+    </div>
+    <div class="teacher-card">
+      <div class="avatar">JR</div>
+      <div>
+        <h3>Jasur Rahimov</h3>
+        <span class="teacher-subject mono">KIMYO</span>
+        <p>6 yillik tajriba. Tibbiyot institutiga tayyorgarlik guruhlari yetakchisi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ariza">
+  <div class="wrap">
+    <div class="eyebrow">Boshlash</div>
+    <h2 class="section-title">Ariza qoldiring</h2>
+    <p class="section-sub">Ma'lumotlaringizni qoldiring — administratorimiz siz bilan tez orada bog'lanadi.</p>
+
+    <div class="form-box" id="formBox">
+      <div class="field">
+        <label for="fName">O'quvchi ismi</label>
+        <input type="text" id="fName" placeholder="Ism Familiya">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="fPhone">Telefon raqam</label>
+          <input type="text" id="fPhone" placeholder="+998 90 123 45 67">
+        </div>
+        <div class="field">
+          <label for="fGrade">Sinf</label>
+          <select id="fGrade">
+            <option value="">Tanlang</option>
+            <option>5-8 sinf</option>
+            <option>9-11 sinf</option>
+            <option>Abituriyent</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fSubject">Qaysi fan qiziqtiradi?</label>
+        <select id="fSubject">
+          <option value="">Tanlang</option>
+          <option>Matematika</option>
+          <option>Fizika</option>
+          <option>Kimyo</option>
+          <option>Biologiya</option>
+        </select>
+      </div>
+      <div class="error-msg" id="formError"></div>
+      <button class="btn block" id="submitBtn">Arizani yuborish</button>
+    </div>
+
+    <div class="success-box" id="successBox">
+      <div class="check">✓</div>
+      <h3>Arizangiz qabul qilindi</h3>
+      <p>Tez orada administratorimiz ko'rsatilgan raqam orqali siz bilan bog'lanadi.</p>
+    </div>
+  </div>
+</section>
+
+<section id="aloqa">
+  <div class="wrap">
+    <div class="eyebrow">Aloqa</div>
+    <h2 class="section-title">Bizni toping</h2>
+    <div class="contact-row"><span class="k mono">Manzil</span><span>Toshkent sh., Chilonzor tumani, Bunyodkor ko'chasi</span></div>
+    <div class="contact-row"><span class="k mono">Telefon</span><span>+998 71 200 00 00</span></div>
+    <div class="contact-row"><span class="k mono">Ish vaqti</span><span>Dush–Shan, 09:00–20:00</span></div>
+    <div class="contact-row"><span class="k mono">Telegram</span><span>@aniqfanlar_markazi</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">Aniq Fanlar<span class="dot">.</span></div>
+    <div class="foot-bottom">© 2026 Aniq Fanlar Markazi. Barcha huquqlar himoyalangan.</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('submitBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  const grade = document.getElementById('fGrade').value;
+  const subject = document.getElementById('fSubject').value;
+  const err = document.getElementById('formError');
+
+  if(!name){ err.textContent = "Iltimos, ismingizni kiriting."; return; }
+  if(!/^[+0-9\s\-]{7,}$/.test(phone)){ err.textContent = "Telefon raqamni to'g'ri kiriting."; return; }
+  if(!grade){ err.textContent = "Sinfni tanlang."; return; }
+  if(!subject){ err.textContent = "Fanni tanlang."; return; }
+  err.textContent = '';
+
+  document.getElementById('formBox').style.display = 'none';
+  document.getElementById('successBox').style.display = 'block';
+});
+</script>
+</body>
+</html>
